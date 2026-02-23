@@ -1,0 +1,231 @@
+{
+  "kind": "build_request",
+  "title": "AI Career Coach Platform - Resume Analysis, Mock Interviews, and Job Matching",
+  "projectName": "AI Career Coach",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a resume upload and storage system that accepts PDF and DOC file formats, stores uploaded resumes securely in the backend, and associates them with authenticated users via Internet Identity",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Upload resume (PDF/DOC)"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can upload resume files in PDF or DOC format",
+        "Uploaded resumes are stored in backend with user association",
+        "File size limits are enforced (e.g., max 5MB)",
+        "Upload status and errors are displayed to users"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Implement resume ATS scoring system that performs keyword analysis, formatting checks, and job-description matching to generate a numerical score (0-100) with detailed improvement suggestions",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Keyword analysis",
+          "Formatting check",
+          "Job-description matching",
+          "Score generation with improvement suggestions"
+        ]
+      },
+      "acceptanceCriteria": [
+        "System extracts text content from uploaded resumes",
+        "Keyword density and relevance are analyzed against job descriptions",
+        "Formatting quality is assessed (structure, sections, readability)",
+        "ATS score (0-100) is calculated based on multiple factors",
+        "Detailed improvement suggestions are generated for each resume"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Build AI-powered mock interview system that generates technical and HR questions, accepts text-based responses, analyzes answer quality and sentiment, and provides instant feedback with scoring",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Technical and HR questions",
+          "Voice or text interaction",
+          "Sentiment and confidence analysis",
+          "Instant feedback and scoring"
+        ]
+      },
+      "acceptanceCriteria": [
+        "System generates contextually relevant technical and HR interview questions",
+        "Users can submit text responses to interview questions",
+        "Answer quality is evaluated based on content relevance and completeness",
+        "Sentiment analysis identifies confidence level in responses",
+        "Instant feedback includes score and specific improvement recommendations",
+        "Interview sessions are saved and can be reviewed later"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Create skill gap analysis feature that compares resume skills against job description requirements, highlights missing or weak skills, and suggests relevant courses or certifications to bridge gaps",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Compare resume skills with job requirements",
+          "Highlight missing skills",
+          "Suggest relevant courses"
+        ]
+      },
+      "acceptanceCriteria": [
+        "System extracts skills from uploaded resumes",
+        "Users can input or select target job descriptions",
+        "Skills are matched and compared against job requirements",
+        "Missing skills are clearly identified and highlighted",
+        "Relevant learning resources and courses are recommended for each skill gap",
+        "Gap analysis results are displayed in an intuitive visual format"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Develop personalized learning roadmap generator that creates step-by-step career plans with recommended certifications, courses, and project suggestions based on user's current skills and career goals",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Step-by-step career plan",
+          "Recommended certifications",
+          "Project suggestions"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users can define their career goals and target roles",
+        "System generates a phased learning roadmap with clear milestones",
+        "Certification recommendations are relevant to career goals",
+        "Practical project suggestions are included for skill demonstration",
+        "Roadmap includes estimated timelines and difficulty levels",
+        "Users can track progress through their learning roadmap"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Build job matching engine that recommends suitable job opportunities based on user profile and skills, calculates role suitability scores, and provides industry-based filtering options",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "AI-based job recommendation",
+          "Role suitability score",
+          "Industry-based filtering"
+        ]
+      },
+      "acceptanceCriteria": [
+        "System maintains a database of job opportunities with required skills",
+        "Job recommendations are generated based on user skills and experience",
+        "Each job match includes a suitability score (0-100)",
+        "Users can filter jobs by industry, location, experience level, and role type",
+        "Job details include requirements, description, and application links",
+        "Recommended jobs are ranked by relevance"
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "Create user dashboard that displays resume ATS scores, interview performance metrics, skill gap analysis results, learning roadmap progress, and recommended job matches in a unified interface",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Provides user interface and dashboards"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dashboard shows key metrics: ATS score, interview performance, skill gaps",
+        "Visual charts and graphs display progress and trends",
+        "Quick access to resume upload, mock interview, and job search features",
+        "Learning roadmap progress is tracked with completion percentages",
+        "Recent activity and notifications are displayed",
+        "Dashboard is responsive and works on mobile devices"
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Implement user authentication using Internet Identity to secure user data, resumes, interview history, and career profile information",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Authentication: JWT"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Users authenticate via Internet Identity",
+        "All user data is associated with authenticated identity",
+        "Unauthenticated users cannot access protected features",
+        "User sessions persist across page refreshes",
+        "Logout functionality clears user session"
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Design a professional, modern UI with a cohesive visual theme inspired by career development and AI technology (clean layouts, professional color palette avoiding blue-purple defaults, data visualization components for scores and analytics, and clear information hierarchy)",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Visual design conveys professionalism and trustworthiness",
+        "Color scheme is distinctive and appropriate for career coaching context",
+        "Typography is clear and supports readability of complex information",
+        "Layout facilitates easy navigation between features",
+        "Data visualizations effectively communicate scores and progress",
+        "Design is consistent across all pages and components"
+      ]
+    }
+  ],
+  "constraints": [
+    "Cannot integrate external AI APIs like OpenAI, Anthropic, or other LLM services",
+    "Cannot support voice interaction or audio processing for interviews",
+    "Cannot integrate with external job boards or LinkedIn APIs",
+    "Cannot perform real-time video analysis or facial expression detection",
+    "All AI/NLP functionality must be implemented within Motoko backend capabilities or simulated with rule-based logic",
+    "File upload size must be limited to prevent backend storage issues",
+    "Cannot send email notifications or SMS alerts"
+  ],
+  "nonGoals": [
+    "Video interview analysis with facial expression detection",
+    "Real-time voice interaction for mock interviews",
+    "Direct integration with LinkedIn job data or profile import",
+    "Multi-language support for non-English resumes",
+    "Mobile native application (web-responsive only)",
+    "Integration with external payment systems for premium features",
+    "AI personality assessments or psychological profiling",
+    "Actual job application submission through the platform"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Professional career coaching hero banner with abstract AI and career growth imagery (hero-banner.dim_1200x400.png)",
+      "Resume document icon illustration for upload section (resume-icon.dim_128x128.png)",
+      "Interview conversation icon showing dialogue or Q&A interaction (interview-icon.dim_128x128.png)",
+      "Skills and growth icon representing learning and development (skills-icon.dim_128x128.png)",
+      "Job matching icon with connection or network theme (jobs-icon.dim_128x128.png)"
+    ],
+    "edits": []
+  }
+}

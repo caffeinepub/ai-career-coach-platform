@@ -1,0 +1,294 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "AI Career Coach Platform - Frontend Implementation",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Create resume upload UI with file validation and status display",
+      "acceptanceCriteria": [
+        "Users can upload resume files in PDF or DOC format",
+        "File size limits are enforced (e.g., max 5MB)",
+        "Upload status and errors are displayed to users"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ResumeUpload.tsx",
+          "operation": "create",
+          "description": "Create resume upload component with file input for PDF/DOC formats, file size validation (max 5MB), and upload progress display. Use the blob-storage component (ExternalBlob) to handle file upload with progress tracking via withUploadProgress(). Call backend uploadResume() method after converting the file to ExternalBlob. Display upload status, success confirmation, and error messages. Verify the blob-storage component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useUploadResume.ts",
+          "operation": "create",
+          "description": "Create React Query mutation hook for resume upload that wraps backend uploadResume() method. Handle ExternalBlob conversion from File object, track upload progress state, and manage error states. Include retry logic and success callbacks for cache invalidation."
+        },
+        {
+          "path": "frontend/src/pages/ResumePage.tsx",
+          "operation": "create",
+          "description": "Create resume management page that displays ResumeUpload component and lists previously uploaded resumes. Fetch resumes using getCallerResumes() backend method. Show resume metadata (upload date, content type) and allow users to select resumes for ATS analysis. Include empty state when no resumes exist."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /resume path that renders ResumePage component. Add navigation link in the app header/sidebar to Resume section. Ensure route is protected and requires authentication via authorization component."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Build mock interview UI with question display, text response input, and feedback visualization",
+      "acceptanceCriteria": [
+        "Users can submit text responses to interview questions",
+        "Instant feedback includes score and specific improvement recommendations",
+        "Interview sessions are saved and can be reviewed later"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/InterviewSession.tsx",
+          "operation": "create",
+          "description": "Create interview session component that displays interview questions one at a time, provides textarea for text responses, and shows progress through question set. Call backend createInterviewSession() to start session and submitInterviewAnswers() to submit responses. Display loading states during answer submission and feedback generation."
+        },
+        {
+          "path": "frontend/src/components/InterviewFeedback.tsx",
+          "operation": "create",
+          "description": "Create feedback display component that shows interview results including overall score, per-question feedback, sentiment analysis results, and improvement suggestions. Accept InterviewSession data from backend and render it with visual score indicators and structured feedback sections."
+        },
+        {
+          "path": "frontend/src/pages/InterviewPage.tsx",
+          "operation": "create",
+          "description": "Create interview page that allows users to start new mock interview sessions and view interview history. Use backend getInterviewHistory() to display past sessions with scores and dates. Provide button to start new session and show InterviewSession component when active. Include navigation to view detailed feedback for completed sessions."
+        },
+        {
+          "path": "frontend/src/hooks/useInterviewSession.ts",
+          "operation": "create",
+          "description": "Create React Query hooks for interview operations: useCreateInterviewSession() mutation for starting sessions, useSubmitInterviewAnswers() mutation for submitting responses, and useInterviewHistory() query for fetching past sessions. Include proper error handling and loading states."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /interview path that renders InterviewPage component. Add navigation link in the app header/sidebar to Mock Interview section. Ensure route is protected and requires authentication."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Create skill gap analysis UI that displays missing skills and course recommendations",
+      "acceptanceCriteria": [
+        "Users can input or select target job descriptions",
+        "Missing skills are clearly identified and highlighted",
+        "Relevant learning resources and courses are recommended for each skill gap",
+        "Gap analysis results are displayed in an intuitive visual format"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/SkillGapAnalysis.tsx",
+          "operation": "create",
+          "description": "Create skill gap analysis component with textarea for job description input and display area for analysis results. Call backend analyzeSkillGap() method with job description text. Render results showing missing skills (highlighted in red/warning color), weak skills (highlighted in yellow/caution color), and suggested courses grouped by skill category. Use visual badges or pills for skill tags."
+        },
+        {
+          "path": "frontend/src/hooks/useSkillGapAnalysis.ts",
+          "operation": "create",
+          "description": "Create React Query mutation hook for skill gap analysis that wraps backend analyzeSkillGap() method. Handle loading and error states, cache results for the current job description, and provide reset functionality for new analysis."
+        },
+        {
+          "path": "frontend/src/pages/SkillGapPage.tsx",
+          "operation": "create",
+          "description": "Create skill gap analysis page that displays SkillGapAnalysis component and provides context about the feature. Include instructions for users to paste job descriptions and examples of effective usage. Show empty state when no analysis has been performed yet."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /skill-gap path that renders SkillGapPage component. Add navigation link in the app header/sidebar to Skill Gap Analysis section. Ensure route is protected and requires authentication."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Develop learning roadmap UI with milestone tracking and progress visualization",
+      "acceptanceCriteria": [
+        "Users can define their career goals and target roles",
+        "Roadmap includes estimated timelines and difficulty levels",
+        "Users can track progress through their learning roadmap"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/LearningRoadmapView.tsx",
+          "operation": "create",
+          "description": "Create roadmap visualization component that displays learning milestones in a timeline or step-by-step format. Show required skills, suggested courses, and project recommendations from LearningRoadmap backend data. Include timeline duration (months) and visual progress indicators. Allow users to mark items as completed (store completion state in frontend for now)."
+        },
+        {
+          "path": "frontend/src/components/CreateRoadmapForm.tsx",
+          "operation": "create",
+          "description": "Create form component for creating new learning roadmaps. Collect target role, required skills (multi-input), suggested courses, suggested projects, and timeline in months. Call backend createLearningRoadmap() method on form submission. Include validation for required fields and provide helpful placeholders/examples."
+        },
+        {
+          "path": "frontend/src/pages/RoadmapPage.tsx",
+          "operation": "create",
+          "description": "Create learning roadmap page that displays list of user's roadmaps fetched via getCallerLearningRoadmaps() and provides button to create new roadmap. Show roadmap cards with target role, timeline, and progress summary. Allow users to view detailed roadmap by clicking on a card. Include CreateRoadmapForm in a modal or separate section."
+        },
+        {
+          "path": "frontend/src/hooks/useRoadmap.ts",
+          "operation": "create",
+          "description": "Create React Query hooks for roadmap operations: useCallerLearningRoadmaps() query for fetching user roadmaps, useCreateLearningRoadmap() mutation for creating new roadmaps, and useLearningRoadmapsByRole() query for browsing roadmaps by role. Include proper caching and invalidation logic."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /roadmap path that renders RoadmapPage component. Add navigation link in the app header/sidebar to Learning Roadmap section. Ensure route is protected and requires authentication."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Build job matching UI with filtering, sorting, and suitability scores",
+      "acceptanceCriteria": [
+        "Users can filter jobs by industry, location, experience level, and role type",
+        "Each job match includes a suitability score (0-100)",
+        "Job details include requirements, description, and application links",
+        "Recommended jobs are ranked by relevance"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/JobCard.tsx",
+          "operation": "create",
+          "description": "Create job opportunity card component that displays job title, company, location, salary range, and suitability score. Show requirements as tags/badges and include expand/collapse for full description. Display suitability score with color-coded indicator (green for high match, yellow for medium, red for low). Include apply/external link button if available."
+        },
+        {
+          "path": "frontend/src/components/JobFilters.tsx",
+          "operation": "create",
+          "description": "Create job filtering component with inputs for location filter, experience level, industry/role type, and salary range. Use controlled form inputs that update parent component state via callbacks. Include clear filters button and active filter badges showing current selections."
+        },
+        {
+          "path": "frontend/src/pages/JobMatchingPage.tsx",
+          "operation": "create",
+          "description": "Create job matching page that fetches all jobs via getAllJobOpportunities(), displays JobFilters component, and renders filtered/sorted list of JobCard components. Calculate match scores for each job using calculateJobMatchScore() backend method. Sort jobs by suitability score by default. Handle location filtering via filterJobOpportunitiesByLocation() backend method when location filter is applied. Show empty state when no matching jobs exist."
+        },
+        {
+          "path": "frontend/src/hooks/useJobOpportunities.ts",
+          "operation": "create",
+          "description": "Create React Query hooks for job operations: useAllJobOpportunities() query for fetching all jobs, useJobOpportunity(jobId) query for fetching single job details, useJobMatchScore(jobId) query for calculating match scores, and useFilterJobsByLocation(location) query for location filtering. Include proper caching strategy and parallel query handling for match scores."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /jobs path that renders JobMatchingPage component. Add navigation link in the app header/sidebar to Job Matching section. Ensure route is protected and requires authentication."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Create unified dashboard with metrics, charts, and quick access to all features",
+      "acceptanceCriteria": [
+        "Dashboard shows key metrics: ATS score, interview performance, skill gaps",
+        "Visual charts and graphs display progress and trends",
+        "Quick access to resume upload, mock interview, and job search features",
+        "Learning roadmap progress is tracked with completion percentages",
+        "Recent activity and notifications are displayed",
+        "Dashboard is responsive and works on mobile devices"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/DashboardMetrics.tsx",
+          "operation": "create",
+          "description": "Create dashboard metrics component that displays key performance indicators: latest ATS score from most recent resume analysis, average interview performance score from interview history, number of identified skill gaps, and count of matched jobs. Use card-based layout with icons from frontend/public/assets/generated/ (resume-icon.dim_128x128.png, interview-icon.dim_128x128.png, skills-icon.dim_128x128.png, jobs-icon.dim_128x128.png). Fetch data from multiple backend queries and handle loading states gracefully."
+        },
+        {
+          "path": "frontend/src/components/DashboardCharts.tsx",
+          "operation": "create",
+          "description": "Create dashboard charts component that visualizes progress trends using simple bar or line charts. Show interview score progression over time, skill development progress, and job match score distribution. Use a lightweight charting library or pure CSS-based visualizations. Handle empty states when insufficient data exists for meaningful charts."
+        },
+        {
+          "path": "frontend/src/components/QuickActions.tsx",
+          "operation": "create",
+          "description": "Create quick actions component with prominent buttons/links for key features: Upload Resume, Start Mock Interview, Analyze Skills, View Jobs, and Create Roadmap. Use Link components from react-router-dom pointing to /resume, /interview, /skill-gap, /jobs, and /roadmap respectively. Include descriptive text and icons for each action."
+        },
+        {
+          "path": "frontend/src/components/RecentActivity.tsx",
+          "operation": "create",
+          "description": "Create recent activity feed component that displays chronological list of recent user actions: resume uploads, completed interviews, roadmap creation, and job applications. Fetch data from relevant backend queries (getCallerResumes, getInterviewHistory, getCallerLearningRoadmaps) and merge/sort by timestamp. Show relative time (e.g., '2 hours ago') and activity type icons."
+        },
+        {
+          "path": "frontend/src/pages/DashboardPage.tsx",
+          "operation": "create",
+          "description": "Create main dashboard page that composes DashboardMetrics, DashboardCharts, QuickActions, and RecentActivity components in a responsive grid layout. Include hero banner image from frontend/public/assets/generated/hero-banner.dim_1200x400.png at the top. Ensure responsive design works on mobile devices with stacked layout. This is the primary landing page after login."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for /dashboard path (or / root path) that renders DashboardPage component. Make dashboard the default landing page after login. Add Dashboard navigation link in the app header/sidebar. Ensure route is protected and requires authentication."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Implement user authentication UI with Internet Identity and profile setup flow",
+      "acceptanceCriteria": [
+        "Users authenticate via Internet Identity",
+        "Unauthenticated users cannot access protected features",
+        "User sessions persist across page refreshes",
+        "Logout functionality clears user session"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/LoginButton.tsx",
+          "operation": "create",
+          "description": "Create login/logout button component using the authorization component. Follow the component's usage instructions for implementing the login button with useInternetIdentity hook. Handle login, logout, and loading states. On logout, clear React Query cache using queryClient.clear(). Display appropriate button text based on authentication state. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/ProfileSetupModal.tsx",
+          "operation": "create",
+          "description": "Create profile setup modal component that prompts new users to enter their name, contact information, skills, experience, certifications, and career goals. Use the authorization component's getCallerUserProfile() and saveCallerUserProfile() methods. Show modal only when user is authenticated but profile is null. Include form validation and loading state during profile save. Follow the component's guidance on preventing modal flash by checking isFetched and actorFetching states. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/ProtectedRoute.tsx",
+          "operation": "create",
+          "description": "Create protected route wrapper component that checks authentication status using the authorization component's useInternetIdentity hook. Redirect unauthenticated users to a login landing page. Show loading spinner while checking authentication. Render children only when authenticated and profile exists. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/hooks/useGetCallerUserProfile.ts",
+          "operation": "create",
+          "description": "Create React Query hook for fetching current user profile using backend getCallerUserProfile() method. Follow the authorization component's pattern for preventing profile setup modal flash by properly handling actorFetching and isFetched states. Return enhanced query state that reflects actor dependency. Verify the authorization component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add authentication logic to App component. Include LoginButton in header. Wrap all feature routes with ProtectedRoute component. Show ProfileSetupModal when user is authenticated but has no profile (using showProfileSetup condition from authorization component). Add public landing page route for unauthenticated users that displays login prompt. Verify the authorization component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Design professional UI theme with career development visual identity and distinctive color palette",
+      "acceptanceCriteria": [
+        "Visual design conveys professionalism and trustworthiness",
+        "Color scheme is distinctive and appropriate for career coaching context",
+        "Typography is clear and supports readability of complex information",
+        "Layout facilitates easy navigation between features",
+        "Data visualizations effectively communicate scores and progress",
+        "Design is consistent across all pages and components"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global styles with professional career coaching color palette avoiding default blue-purple schemes. Use warm, trustworthy colors like deep teal or forest green as primary, warm orange or amber for accents, and neutral grays for backgrounds. Define CSS custom properties for theme colors, spacing scale, and typography. Include utility classes for score indicators (high/medium/low with color coding), card styles, and data visualization elements. Ensure sufficient contrast for accessibility."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Configure Tailwind theme with custom color palette aligned with career coaching brand. Define primary colors (teal/green shades), secondary colors (amber/orange accents), neutral grays, and semantic colors for success/warning/error states. Configure typography scale with clear hierarchy for headings, body text, and data labels. Add custom spacing, border radius, and shadow utilities for consistent component styling. Include responsive breakpoints optimized for dashboard layouts."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create main layout component that provides consistent structure for all pages: header with logo/branding, navigation menu (Dashboard, Resume, Interview, Skills, Jobs, Roadmap), and main content area. Include LoginButton in header. Add footer with app information. Use responsive design with mobile-friendly navigation (hamburger menu on small screens). Apply consistent padding, max-width, and background colors from theme. Include hero banner area that can display frontend/public/assets/generated/hero-banner.dim_1200x400.png on landing pages."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap all page routes with Layout component to ensure consistent design across application. Remove any standalone header/navigation implementations from individual pages. Ensure Layout receives authentication state to conditionally show navigation items."
+        }
+      ]
+    }
+  ]
+}

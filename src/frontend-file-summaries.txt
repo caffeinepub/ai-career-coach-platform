@@ -1,0 +1,16 @@
+{
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup, authentication flow, protected routes, profile setup modal integration, and theme provider wrapper.",
+  "frontend/src/hooks/useQueries.ts": "Comprehensive React Query hooks for all backend operations including user profiles, resumes, ATS scoring, interviews, skill gap analysis, learning roadmaps, and job opportunities with proper caching and invalidation.",
+  "frontend/src/components/Layout.tsx": "Main layout component with responsive header navigation, mobile menu, login button, and footer with caffeine.ai attribution.",
+  "frontend/src/components/LoginButton.tsx": "Authentication button component using Internet Identity with login/logout functionality and loading states.",
+  "frontend/src/components/ProfileSetupModal.tsx": "Modal dialog for first-time user profile setup collecting name, contact, skills, experience, certifications, and career goals.",
+  "frontend/src/pages/LandingPage.tsx": "Public landing page for unauthenticated users featuring hero section, feature showcase, and call-to-action buttons.",
+  "frontend/src/pages/DashboardPage.tsx": "Main dashboard displaying key metrics, quick action cards, and recent activity feed with visual indicators and navigation links.",
+  "frontend/src/pages/ResumePage.tsx": "Resume upload and ATS analysis page with file validation, resume list display, job description input, and detailed scoring results with improvement suggestions.",
+  "frontend/src/pages/InterviewPage.tsx": "Mock interview page with session creation, question-by-question flow, answer submission, progress tracking, and feedback display with scoring.",
+  "frontend/src/pages/SkillGapPage.tsx": "Skill gap analysis page with job description input, missing/weak skills identification, and personalized course recommendations.",
+  "frontend/src/pages/RoadmapPage.tsx": "Learning roadmap management page with roadmap creation form, timeline visualization, and display of skills, courses, and project suggestions.",
+  "frontend/src/pages/JobMatchingPage.tsx": "Job matching page with location filtering, job cards displaying match scores, expandable job details, and sample data seeding functionality.",
+  "frontend/src/index.css": "Global styles with professional OKLCH color system using teal/blue primary colors and warm amber accents, avoiding default purple/blue schemes.",
+  "frontend/tailwind.config.js": "Tailwind configuration with custom color palette, typography, spacing, and animation utilities aligned with the career coaching theme."
+}

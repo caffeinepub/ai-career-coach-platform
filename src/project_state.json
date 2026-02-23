@@ -1,0 +1,126 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "AI Career Coach Platform - A comprehensive web-based application that helps job seekers prepare for AI-driven recruitment processes through resume ATS scoring, AI-powered mock interviews, skill gap analysis, personalized learning roadmaps, and intelligent job matching",
+  "architectural_notes": [
+    "Frontend: React.js or Next.js for user interface and dashboards",
+    "Backend: Node.js or Python (Flask/Django) for API requests and AI processing",
+    "AI Layer: OpenAI API and NLP models for resume parsing and interview analysis",
+    "Database: MongoDB or PostgreSQL for user profiles, reports, and analytics",
+    "Authentication: JWT-based authentication system",
+    "Deployment: AWS, Vercel, or Render"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Professional career coaching hero banner with abstract AI and career growth imagery (hero-banner.dim_1200x400.png)\n- Resume document icon illustration for upload section (resume-icon.dim_128x128.png)\n- Interview conversation icon showing dialogue or Q&A interaction (interview-icon.dim_128x128.png)\n- Skills and growth icon representing learning and development (skills-icon.dim_128x128.png)\n- Job matching icon with connection or network theme (jobs-icon.dim_128x128.png)",
+  "existing_features": [
+    {
+      "id": "feature-create-a-resume-upload-and-storage-system-that-accepts-pdf-and-doc-file-formats-stores-uploaded-resumes-securely-in-the-backend-and-associates-them-with-authenticated-users-via-internet-identity",
+      "title": "Create a resume upload and storage system that accepts PDF and DOC file formats, stores uploaded resumes securely in the backend, and associates them with authenticated users via Internet Identity",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-ai-powered-mock-interview-system-that-generates-technical-and-hr-questions-accepts-text-based-responses-analyzes-answer-quality-and-sentiment-and-provides-instant-feedback-with-scoring",
+      "title": "Build AI-powered mock interview system that generates technical and HR questions, accepts text-based responses, analyzes answer quality and sentiment, and provides instant feedback with scoring",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-skill-gap-analysis-feature-that-compares-resume-skills-against-job-description-requirements-highlights-missing-or-weak-skills-and-suggests-relevant-courses-or-certifications-to-bridge-gaps",
+      "title": "Create skill gap analysis feature that compares resume skills against job description requirements, highlights missing or weak skills, and suggests relevant courses or certifications to bridge gaps",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-develop-personalized-learning-roadmap-generator-that-creates-step-by-step-career-plans-with-recommended-certifications-courses-and-project-suggestions-based-on-user-s-current-skills-and-career-goals",
+      "title": "Develop personalized learning roadmap generator that creates step-by-step career plans with recommended certifications, courses, and project suggestions based on user's current skills and career goals",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-job-matching-engine-that-recommends-suitable-job-opportunities-based-on-user-profile-and-skills-calculates-role-suitability-scores-and-provides-industry-based-filtering-options",
+      "title": "Build job matching engine that recommends suitable job opportunities based on user profile and skills, calculates role suitability scores, and provides industry-based filtering options",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-user-dashboard-that-displays-resume-ats-scores-interview-performance-metrics-skill-gap-analysis-results-learning-roadmap-progress-and-recommended-job-matches-in-a-unified-interface",
+      "title": "Create user dashboard that displays resume ATS scores, interview performance metrics, skill gap analysis results, learning roadmap progress, and recommended job matches in a unified interface",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-user-authentication-using-internet-identity-to-secure-user-data-resumes-interview-history-and-career-profile-information",
+      "title": "Implement user authentication using Internet Identity to secure user data, resumes, interview history, and career profile information",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-design-a-professional-modern-ui-with-a-cohesive-visual-theme-inspired-by-career-development-and-ai-technology-clean-layouts-professional-color-palette-avoiding-blue-purple-defaults-data-visualization-components-for-scores-and-analytics-and-clear-information-hierarchy",
+      "title": "Design a professional, modern UI with a cohesive visual theme inspired by career development and AI technology (clean layouts, professional color palette avoiding blue-purple defaults, data visualization components for scores and analytics, and clear information hierarchy)",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Resume ATS Score - Upload and analyze resumes (PDF/DOC) with keyword analysis, formatting check, job-description matching, and score generation with improvement suggestions",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "AI Mock Interview - Conduct technical and HR interviews with voice or text interaction, sentiment and confidence analysis, and instant feedback with scoring",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Skill Gap Analysis - Compare resume skills with job requirements, highlight missing skills, and suggest relevant courses",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Personalized Learning Roadmap - Generate step-by-step career plans with recommended certifications and project suggestions",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Job Matching Engine - AI-based job recommendations with role suitability scoring and industry-based filtering",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Implement resume ATS scoring system that performs keyword analysis, formatting checks, and job-description matching to generate a numerical score (0-100) with detailed improvement suggestions",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "AI Career Coach Platform",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

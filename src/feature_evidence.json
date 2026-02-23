@@ -1,0 +1,176 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-resume-upload-and-storage-system-that-accepts-pdf-and-doc-file-formats-stores-uploaded-resumes-securely-in-the-backend-and-associates-them-with-authenticated-users-via-internet-identity",
+      "featureTitle": "Create a resume upload and storage system that accepts PDF and DOC file formats, stores uploaded resumes securely in the backend, and associates them with authenticated users via Internet Identity",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/ResumePage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-ai-powered-mock-interview-system-that-generates-technical-and-hr-questions-accepts-text-based-responses-analyzes-answer-quality-and-sentiment-and-provides-instant-feedback-with-scoring",
+      "featureTitle": "Build AI-powered mock interview system that generates technical and HR questions, accepts text-based responses, analyzes answer quality and sentiment, and provides instant feedback with scoring",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/InterviewPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-skill-gap-analysis-feature-that-compares-resume-skills-against-job-description-requirements-highlights-missing-or-weak-skills-and-suggests-relevant-courses-or-certifications-to-bridge-gaps",
+      "featureTitle": "Create skill gap analysis feature that compares resume skills against job description requirements, highlights missing or weak skills, and suggests relevant courses or certifications to bridge gaps",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/SkillGapPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-develop-personalized-learning-roadmap-generator-that-creates-step-by-step-career-plans-with-recommended-certifications-courses-and-project-suggestions-based-on-user-s-current-skills-and-career-goals",
+      "featureTitle": "Develop personalized learning roadmap generator that creates step-by-step career plans with recommended certifications, courses, and project suggestions based on user's current skills and career goals",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/RoadmapPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-job-matching-engine-that-recommends-suitable-job-opportunities-based-on-user-profile-and-skills-calculates-role-suitability-scores-and-provides-industry-based-filtering-options",
+      "featureTitle": "Build job matching engine that recommends suitable job opportunities based on user profile and skills, calculates role suitability scores, and provides industry-based filtering options",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/JobMatchingPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-user-dashboard-that-displays-resume-ats-scores-interview-performance-metrics-skill-gap-analysis-results-learning-roadmap-progress-and-recommended-job-matches-in-a-unified-interface",
+      "featureTitle": "Create user dashboard that displays resume ATS scores, interview performance metrics, skill gap analysis results, learning roadmap progress, and recommended job matches in a unified interface",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/pages/DashboardPage.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-user-authentication-using-internet-identity-to-secure-user-data-resumes-interview-history-and-career-profile-information",
+      "featureTitle": "Implement user authentication using Internet Identity to secure user data, resumes, interview history, and career profile information",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/LoginButton.tsx",
+        "frontend/src/components/ProfileSetupModal.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-design-a-professional-modern-ui-with-a-cohesive-visual-theme-inspired-by-career-development-and-ai-technology-clean-layouts-professional-color-palette-avoiding-blue-purple-defaults-data-visualization-components-for-scores-and-analytics-and-clear-information-hierarchy",
+      "featureTitle": "Design a professional, modern UI with a cohesive visual theme inspired by career development and AI technology (clean layouts, professional color palette avoiding blue-purple defaults, data visualization components for scores and analytics, and clear information hierarchy)",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
